@@ -1,0 +1,449 @@
+﻿<UserControl x:Class="VikrantScreenRecorder.Views.RecordView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:VikrantScreenRecorder.Models"
+             Background="{StaticResource DarkBgBrush}"
+             Foreground="White">
+    <Grid Margin="24,16,24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- TOP 3 COLUMNS -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- COLUMN 1: RECORDING MODE (260px wide) -->
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,14">
+                        <TextBlock Text="1. RECORDING MODE" FontSize="13" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                        <TextBlock Text="Select any one mode before recording" FontSize="11" Foreground="#64748B" Margin="0,3,0,0" />
+                    </StackPanel>
+
+                    <!-- 5 Selectable Mode Buttons (220x56px each) -->
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                        <!-- Mode 1: Screen Only -->
+                        <Button Height="54" Margin="0,0,0,10" Cursor="Hand"
+                                Background="{Binding SelectedMode, Converter={StaticResource ModeToBgConverter}, ConverterParameter=1}"
+                                BorderBrush="{Binding SelectedMode, Converter={StaticResource ModeToBorderConverter}, ConverterParameter=1}"
+                                Command="{Binding SelectModeCommand}">
+                            <Button.CommandParameter><models:RecordingMode>ScreenOnly</models:RecordingMode></Button.CommandParameter>
+                            <Grid HorizontalAlignment="Left" Width="200">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="32" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Path Grid.Column="0" Data="{StaticResource GeoScreen}" Fill="White" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="Screen Only" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            </Grid>
+                        </Button>
+
+                        <!-- Mode 2: Screen + System Audio -->
+                        <Button Height="54" Margin="0,0,0,10" Cursor="Hand"
+                                Background="{Binding SelectedMode, Converter={StaticResource ModeToBgConverter}, ConverterParameter=2}"
+                                BorderBrush="{Binding SelectedMode, Converter={StaticResource ModeToBorderConverter}, ConverterParameter=2}"
+                                Command="{Binding SelectModeCommand}">
+                            <Button.CommandParameter><models:RecordingMode>ScreenAndSystemAudio</models:RecordingMode></Button.CommandParameter>
+                            <Grid HorizontalAlignment="Left" Width="200">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="32" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Path Grid.Column="0" Data="{StaticResource GeoSpeaker}" Fill="White" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="Screen + System Audio" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            </Grid>
+                        </Button>
+
+                        <!-- Mode 3: Screen + System Audio + Microphone -->
+                        <Button Height="54" Margin="0,0,0,10" Cursor="Hand"
+                                Background="{Binding SelectedMode, Converter={StaticResource ModeToBgConverter}, ConverterParameter=3}"
+                                BorderBrush="{Binding SelectedMode, Converter={StaticResource ModeToBorderConverter}, ConverterParameter=3}"
+                                Command="{Binding SelectModeCommand}">
+                            <Button.CommandParameter><models:RecordingMode>ScreenSystemAudioAndMic</models:RecordingMode></Button.CommandParameter>
+                            <Grid HorizontalAlignment="Left" Width="200">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="32" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Path Grid.Column="0" Data="{StaticResource GeoMic}" Fill="White" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="6,0,0,0">
+                                    <TextBlock Text="Screen + Audio + Mic" FontSize="13" FontWeight="SemiBold" />
+                                    <TextBlock Text="System + Microphone" FontSize="10" Foreground="#A1A4AC" />
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+
+                        <!-- Mode 4: Screen + Microphone -->
+                        <Button Height="54" Margin="0,0,0,10" Cursor="Hand"
+                                Background="{Binding SelectedMode, Converter={StaticResource ModeToBgConverter}, ConverterParameter=4}"
+                                BorderBrush="{Binding SelectedMode, Converter={StaticResource ModeToBorderConverter}, ConverterParameter=4}"
+                                Command="{Binding SelectModeCommand}">
+                            <Button.CommandParameter><models:RecordingMode>ScreenAndMic</models:RecordingMode></Button.CommandParameter>
+                            <Grid HorizontalAlignment="Left" Width="200">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="32" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Path Grid.Column="0" Data="{StaticResource GeoMic}" Fill="White" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="Screen + Microphone" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            </Grid>
+                        </Button>
+
+                        <!-- Mode 5: Screen + Mic + Webcam -->
+                        <Button Height="54" Cursor="Hand"
+                                Background="{Binding SelectedMode, Converter={StaticResource ModeToBgConverter}, ConverterParameter=5}"
+                                BorderBrush="{Binding SelectedMode, Converter={StaticResource ModeToBorderConverter}, ConverterParameter=5}"
+                                Command="{Binding SelectModeCommand}">
+                            <Button.CommandParameter><models:RecordingMode>ScreenMicAndWebcam</models:RecordingMode></Button.CommandParameter>
+                            <Grid HorizontalAlignment="Left" Width="200">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="32" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Path Grid.Column="0" Data="{StaticResource GeoWebcam}" Fill="White" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="Screen + Mic + Webcam" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- COLUMN 2: CAPTURE AREA (CENTER) -->
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                        <TextBlock Text="2. CAPTURE AREA" FontSize="13" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                        <TextBlock Text="Choose what you want to record" FontSize="11" Foreground="#64748B" Margin="0,3,0,0" />
+                    </StackPanel>
+
+                    <!-- 4 Area Selection Buttons (120x54) -->
+                    <Grid Grid.Row="1" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Full Screen -->
+                        <Button Grid.Column="0" Height="52" Margin="0,0,8,0" Cursor="Hand"
+                                Background="{Binding SelectedAreaMode, Converter={StaticResource AreaToBgConverter}, ConverterParameter=FullScreen}"
+                                BorderBrush="{Binding SelectedAreaMode, Converter={StaticResource AreaToBorderConverter}, ConverterParameter=FullScreen}"
+                                Command="{Binding SelectAreaCommand}" CommandParameter="FullScreen">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path Data="{StaticResource GeoScreen}" Fill="White" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                                <TextBlock Text="Full Screen" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Monitor -->
+                        <Button Grid.Column="1" Height="52" Margin="0,0,8,0" Cursor="Hand"
+                                Background="{Binding SelectedAreaMode, Converter={StaticResource AreaToBgConverter}, ConverterParameter=Monitor}"
+                                BorderBrush="{Binding SelectedAreaMode, Converter={StaticResource AreaToBorderConverter}, ConverterParameter=Monitor}"
+                                Command="{Binding SelectAreaCommand}" CommandParameter="Monitor">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path Data="{StaticResource GeoMonitor}" Fill="White" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                                <TextBlock Text="Monitor" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Window -->
+                        <Button Grid.Column="2" Height="52" Margin="0,0,8,0" Cursor="Hand"
+                                Background="{Binding SelectedAreaMode, Converter={StaticResource AreaToBgConverter}, ConverterParameter=Window}"
+                                BorderBrush="{Binding SelectedAreaMode, Converter={StaticResource AreaToBorderConverter}, ConverterParameter=Window}"
+                                Command="{Binding SelectAreaCommand}" CommandParameter="Window">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path Data="{StaticResource GeoWindow}" Fill="White" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                                <TextBlock Text="Window" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Custom Area -->
+                        <Button Grid.Column="3" Height="52" Cursor="Hand"
+                                Background="{Binding SelectedAreaMode, Converter={StaticResource AreaToBgConverter}, ConverterParameter=CustomArea}"
+                                BorderBrush="{Binding SelectedAreaMode, Converter={StaticResource AreaToBorderConverter}, ConverterParameter=CustomArea}"
+                                Command="{Binding SelectAreaCommand}" CommandParameter="CustomArea">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path Data="{StaticResource GeoCrop}" Fill="White" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" />
+                                <TextBlock Text="Custom Area" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Preview Panel with 8 resize handles -->
+                    <Border Grid.Row="2" Background="#0A0D14" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="10" ClipToBounds="True" MinHeight="190">
+                        <Grid>
+                            <Image Source="{Binding ScreenPreviewImage}" Stretch="UniformToFill" Opacity="0.92" />
+                            <Border Opacity="0.25">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#1E3A8A" Offset="0" />
+                                        <GradientStop Color="#0F172A" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <Border Background="#D90F1117" CornerRadius="6" Padding="8,4" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12">
+                                <TextBlock Text="{Binding ResolutionBadgeText}" FontSize="11" FontWeight="Bold" Foreground="White" />
+                            </Border>
+
+                            <!-- Red Selection Box with 8 Resize Handles -->
+                            <Border BorderBrush="{StaticResource PrimaryRedBrush}" BorderThickness="2" Margin="30,24" SnapsToDevicePixels="True">
+                                <Grid>
+                                    <Border Width="8" Height="8" Background="White" BorderBrush="{StaticResource PrimaryRedBrush}" BorderThickness="1.5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-4,-4,0,0" />
+                                    <Border Width="8" Height="8" Background="White" BorderBrush="{StaticResource PrimaryRedBrush}" BorderThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,-4,0,0" />
+                                    <Border Width="8" Height="8" Background="White" BorderBrush="{StaticResource PrimaryRedBrush}" BorderThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-4,-4,0" />
+                                    <Border Width="8" Height="8" Background="White" BorderBrush="{StaticResource PrimaryRedBrush}" BorderThickness="1.5" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-4,0,0,0" />
+                                    <Border Width="8" Height="8" Background="White" BorderBrush="{StaticResource PrimaryRedBrush}" BorderThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-4,0" />
+                                    <Border Width="8" Height="8" Background="White" BorderBrush="{StaticResource PrimaryRedBrush}" BorderThickness="1.5" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-4,0,0,-4" />
+                                    <Border Width="8" Height="8" Background="White" BorderBrush="{StaticResource PrimaryRedBrush}" BorderThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-4" />
+                                    <Border Width="8" Height="8" Background="White" BorderBrush="{StaticResource PrimaryRedBrush}" BorderThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-4,-4" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Bottom Monitor Selector Bar -->
+                    <Grid Grid.Row="3" Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Select Monitor:" FontSize="13" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding Monitors}"
+                                  SelectedItem="{Binding SelectedMonitor, Mode=TwoWay}"
+                                  DisplayMemberPath="DisplayName" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- COLUMN 3: PREVIEW & SETTINGS SUMMARY (320px wide) -->
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}" Margin="16,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,16">
+                        <TextBlock Text="3. PREVIEW &amp; SETTINGS SUMMARY" FontSize="13" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                        <TextBlock Text="Review before you start recording" FontSize="11" Foreground="#64748B" Margin="0,3,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1">
+                        <!-- Video Resolution -->
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <Path Grid.Column="0" Data="{StaticResource GeoScreen}" Fill="{StaticResource TextMutedBrush}" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="Video Resolution" FontSize="13" Foreground="#E0E0E0" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding VideoResolutionText}" FontSize="13" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <!-- FPS -->
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <Path Grid.Column="0" Data="{StaticResource GeoTimer}" Fill="{StaticResource TextMutedBrush}" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="FPS" FontSize="13" Foreground="#E0E0E0" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding FpsText}" FontSize="13" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <!-- Video Quality -->
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <Path Grid.Column="0" Data="{StaticResource GeoCamera}" Fill="{StaticResource TextMutedBrush}" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="Video Quality" FontSize="13" Foreground="#E0E0E0" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding QualityText}" FontSize="13" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,4,0,14" />
+
+                        <!-- System Audio -->
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <Path Grid.Column="0" Data="{StaticResource GeoSpeaker}" Fill="{StaticResource TextMutedBrush}" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="System Audio" FontSize="13" Foreground="#E0E0E0" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding IsSystemAudioOn, Converter={StaticResource BoolToOnOffConverter}}"
+                                       FontSize="13" FontWeight="Bold"
+                                       Foreground="{Binding IsSystemAudioOn, Converter={StaticResource BoolToStatusColorConverter}}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <!-- Microphone -->
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <Path Grid.Column="0" Data="{StaticResource GeoMic}" Fill="{StaticResource TextMutedBrush}" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="Microphone" FontSize="13" Foreground="#E0E0E0" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding IsMicrophoneOn, Converter={StaticResource BoolToOnOffConverter}}"
+                                       FontSize="13" FontWeight="Bold"
+                                       Foreground="{Binding IsMicrophoneOn, Converter={StaticResource BoolToStatusColorConverter}}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <!-- Webcam -->
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <Path Grid.Column="0" Data="{StaticResource GeoWebcam}" Fill="{StaticResource TextMutedBrush}" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="Webcam" FontSize="13" Foreground="#E0E0E0" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding IsWebcamActive, Converter={StaticResource BoolToOnOffConverter}}"
+                                       FontSize="13" FontWeight="Bold"
+                                       Foreground="{Binding IsWebcamActive, Converter={StaticResource BoolToStatusColorConverter}}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,4,0,14" />
+
+                        <!-- Output Folder -->
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <Path Grid.Column="0" Data="{StaticResource GeoFolder}" Fill="{StaticResource TextMutedBrush}" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                <TextBlock Text="Output Folder" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock Text="{Binding OutputFolder}" FontSize="12" Foreground="#60A5FA" TextTrimming="CharacterEllipsis" ToolTip="{Binding OutputFolder}" Cursor="Hand" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- File Format -->
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <Path Grid.Column="0" Data="{StaticResource GeoCamera}" Fill="{StaticResource TextMutedBrush}" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="File Format" FontSize="13" Foreground="#E0E0E0" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding FileFormat}" FontSize="13" FontWeight="Bold" Foreground="{StaticResource ValueGreenBrush}" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- BOTTOM ACTION & STATUS BAR -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 4. CONTROL BUTTONS (MAIN ACTIONS) -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- START RECORDING (160x56px, Red #FF3B3B) -->
+                <Button Width="160" Height="56" Background="{StaticResource PrimaryRedBrush}"
+                        BorderThickness="0"
+                        Command="{Binding StartRecordingCommand}"
+                        IsEnabled="{Binding IsRecording, Converter={StaticResource InvertBoolConverter}}"
+                        Cursor="Hand" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Border Width="16" Height="16" Background="White" CornerRadius="8" Margin="0,0,10,0" VerticalAlignment="Center">
+                            <Border Width="8" Height="8" Background="{StaticResource PrimaryRedBrush}" CornerRadius="4" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="START RECORDING" FontSize="12" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                <!-- Pause Button (56x56 Square Yellow) -->
+                <Button Width="56" Height="56" Background="{StaticResource AccentYellowBrush}"
+                        BorderThickness="0"
+                        Command="{Binding PauseRecordingCommand}"
+                        IsEnabled="{Binding IsRecording}"
+                        ToolTip="Pause / Resume Recording"
+                        Cursor="Hand" Margin="0,0,10,0">
+                    <Path Data="{StaticResource GeoPause}" Fill="White" Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Button>
+
+                <!-- Stop Button (56x56 Square Green) -->
+                <Button Width="56" Height="56" Background="{StaticResource SuccessGreenBrush}"
+                        BorderThickness="0"
+                        Command="{Binding StopRecordingCommand}"
+                        IsEnabled="{Binding IsRecordingOrPaused}"
+                        ToolTip="Stop &amp; Save Recording"
+                        Cursor="Hand" Margin="0,0,10,0">
+                    <Path Data="{StaticResource GeoStop}" Fill="White" Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Button>
+
+                <!-- Cancel Button (56x56 Square Gray) -->
+                <Button Width="56" Height="56" Background="#6C757D"
+                        BorderThickness="0"
+                        Command="{Binding CancelRecordingCommand}"
+                        IsEnabled="{Binding IsRecordingOrPaused}"
+                        ToolTip="Cancel &amp; Discard Recording"
+                        Cursor="Hand">
+                    <Path Data="{StaticResource GeoClose}" Fill="White" Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Button>
+            </StackPanel>
+
+            <!-- 5. RECORDING STATUS (Will show after start) -->
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}" Height="56" Padding="16,8" Margin="16,0" VerticalAlignment="Center">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- REC Indicator & Timer -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Pulsing Red Dot -->
+                        <Border Width="12" Height="12" CornerRadius="6" Background="{StaticResource PrimaryRedBrush}" Margin="0,0,8,0" VerticalAlignment="Center">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsRecording}" Value="True">
+                                            <Setter Property="Opacity" Value="1.0" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsRecording}" Value="False">
+                                            <Setter Property="Opacity" Value="0.3" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                        </Border>
+                        <TextBlock Text="REC" FontSize="13" FontWeight="Bold" Foreground="{StaticResource PrimaryRedBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <TextBlock Text="{Binding RecordingTimeText}" FontSize="16" FontWeight="Bold" FontFamily="Consolas, Segoe UI" Foreground="White" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <!-- Resolution & Live FPS Info -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding VideoResolutionText}" FontSize="13" FontWeight="SemiBold" Foreground="#E0E0E0" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <Border Width="1" Height="14" Background="{StaticResource BorderColorBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding LiveFpsText}" FontSize="13" FontWeight="Bold" Foreground="{StaticResource ValueGreenBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <!-- Audio VU Peak Monitoring Meters -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Data="{StaticResource GeoSpeaker}" Fill="#A1A4AC" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <ProgressBar Width="36" Height="6" Value="{Binding SystemAudioPeakLevel, Mode=OneWay}" Maximum="1.0" Minimum="0"
+                                     Foreground="{StaticResource SuccessGreenBrush}" Background="#1E222A" BorderThickness="0" Margin="0,0,12,0" VerticalAlignment="Center" />
+
+                        <Path Data="{StaticResource GeoMic}" Fill="#A1A4AC" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <ProgressBar Width="36" Height="6" Value="{Binding MicrophonePeakLevel, Mode=OneWay}" Maximum="1.0" Minimum="0"
+                                     Foreground="{StaticResource SuccessGreenBrush}" Background="#1E222A" BorderThickness="0" Margin="0,0,12,0" VerticalAlignment="Center" />
+
+                        <Path Data="{StaticResource GeoWebcam}" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center"
+                              Fill="{Binding IsWebcamActive, Converter={StaticResource BoolToStatusColorConverter}}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 6. QUICK TOOLS (44x44 Square Buttons) -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Width="44" Height="44" Margin="0,0,8,0" Cursor="Hand" ToolTip="Take Screenshot"
+                        Command="{Binding TakeScreenshotCommand}">
+                    <Path Data="{StaticResource GeoCamera}" Fill="White" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Button>
+
+                <Button Width="44" Height="44" Margin="0,0,8,0" Cursor="Hand" ToolTip="Set Auto-Stop Recording Timer"
+                        Command="{Binding OpenTimerDialogCommand}">
+                    <Path Data="{StaticResource GeoTimer}" Fill="White" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Button>
+
+                <Button Width="44" Height="44" Margin="0,0,8,0" Cursor="Hand" ToolTip="Screen Pen / Annotation Drawing"
+                        Command="{Binding OpenAnnotationCommand}">
+                    <Path Data="{StaticResource GeoPen}" Fill="White" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Button>
+
+                <Button Width="44" Height="44" Cursor="Hand" ToolTip="Settings"
+                        Command="{Binding OpenSettingsCommand}">
+                    <Path Data="{StaticResource GeoGear}" Fill="White" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

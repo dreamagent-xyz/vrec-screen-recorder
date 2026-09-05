@@ -1,0 +1,226 @@
+﻿<UserControl x:Class="VikrantScreenRecorder.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource DarkBgBrush}"
+             Foreground="White">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,32" MaxWidth="860">
+            <!-- Header with Save Toast and Action Button -->
+            <Grid Margin="0,0,0,24">
+                <StackPanel>
+                    <TextBlock Text="Settings" FontSize="26" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="Configure video quality, audio devices, overlays, and hotkeys" FontSize="13" Foreground="{StaticResource TextMutedBrush}" Margin="0,3,0,0" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding SaveToastMessage}" Foreground="{StaticResource SuccessGreenBrush}" FontWeight="Bold" FontSize="13" VerticalAlignment="Center" Margin="0,0,16,0" />
+                    <Button Content="Save Settings" Command="{Binding SaveCommand}"
+                            Padding="22,10" Height="40" Background="{StaticResource PrimaryRedBrush}" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand" />
+                </StackPanel>
+            </Grid>
+
+            <!-- SECTION: Video -->
+            <TextBlock Text="VIDEO ENCODING" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10" />
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                <StackPanel>
+                    <!-- Resolution -->
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Recording Resolution" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Downscale or match native screen dimensions" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <ComboBox HorizontalAlignment="Right" Width="220" ItemsSource="{Binding Resolutions}" SelectedItem="{Binding SelectedResolution}" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <!-- FPS -->
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Framerate (FPS)" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Smoothness of captured video stream" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <ComboBox HorizontalAlignment="Right" Width="220" ItemsSource="{Binding FpsOptions}" SelectedItem="{Binding SelectedFps}" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <!-- Video Encoder -->
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Video Encoder" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="{Binding EncoderStatusText}" FontSize="12" Foreground="{StaticResource SuccessGreenBrush}" />
+                        </StackPanel>
+                        <ComboBox HorizontalAlignment="Right" Width="220" ItemsSource="{Binding Encoders}" SelectedItem="{Binding SelectedEncoder}" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <!-- Quality Profile -->
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Encoding Quality Profile" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Higher quality produces crisp detail with larger file size" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <ComboBox HorizontalAlignment="Right" Width="220" ItemsSource="{Binding Qualities}" SelectedItem="{Binding SelectedQuality}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- SECTION: Audio Devices -->
+            <TextBlock Text="AUDIO DEVICES" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10" />
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                <StackPanel>
+                    <!-- System Audio Device -->
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Playback Device (System Audio)" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Audio device recorded for game/app sounds" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <ComboBox HorizontalAlignment="Right" Width="320" ItemsSource="{Binding PlaybackDevices}" SelectedItem="{Binding SelectedSystemAudioDevice}" DisplayMemberPath="Name" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <!-- Microphone Device -->
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Microphone Input" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Audio device recorded for voice commentary" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <ComboBox HorizontalAlignment="Right" Width="320" ItemsSource="{Binding RecordingDevices}" SelectedItem="{Binding SelectedMicrophoneDevice}" DisplayMemberPath="Name" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <!-- Microphone Gain -->
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Microphone Input Gain" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="{Binding MicrophoneGain, StringFormat='Gain multiplier: {0:F1}x'}" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <Slider HorizontalAlignment="Right" Width="220" Minimum="0.2" Maximum="2.5" Value="{Binding MicrophoneGain}" SmallChange="0.1" LargeChange="0.5" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- SECTION: Webcam Overlay -->
+            <TextBlock Text="WEBCAM OVERLAY" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10" />
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Enable Live Picture-in-Picture Webcam" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Displays your webcam on screen during recording" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <CheckBox HorizontalAlignment="Right" IsChecked="{Binding WebcamEnabled}" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Camera Device" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Select input camera or virtual webcam" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <ComboBox HorizontalAlignment="Right" Width="320" ItemsSource="{Binding WebcamDevices}" SelectedItem="{Binding SelectedWebcamDevice}" DisplayMemberPath="Name" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Webcam Overlay Position" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Screen corner for the camera overlay" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <ComboBox HorizontalAlignment="Right" Width="220" ItemsSource="{Binding WebcamPositions}" SelectedItem="{Binding SelectedWebcamPosition}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- SECTION: Watermark -->
+            <TextBlock Text="ATTRIBUTION WATERMARK" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10" />
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Show 'Made by Vikrant Rana' Watermark" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Subtle bottom-center text badge" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <CheckBox HorizontalAlignment="Right" IsChecked="{Binding WatermarkEnabled}" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Watermark Text" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Custom attribution text displayed on video" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <TextBox HorizontalAlignment="Right" Width="240" Height="36" Text="{Binding WatermarkText}"
+                                 Background="{StaticResource SecondaryCardBrush}" Foreground="White" BorderBrush="{StaticResource BorderColorBrush}"
+                                 Padding="10,6" VerticalContentAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Watermark Opacity" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="{Binding WatermarkOpacity, StringFormat='Opacity: {0:P0}'}" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <Slider HorizontalAlignment="Right" Width="220" Minimum="0.1" Maximum="1.0" Value="{Binding WatermarkOpacity}" SmallChange="0.05" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- SECTION: Hotkeys -->
+            <TextBlock Text="GLOBAL HOTKEYS" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10" />
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <TextBlock Text="Start / Stop Recording" FontSize="14" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                        <TextBox HorizontalAlignment="Right" Width="160" Height="36" Text="{Binding HotkeyStartStop}"
+                                 Background="{StaticResource SecondaryCardBrush}" Foreground="White" BorderBrush="{StaticResource BorderColorBrush}"
+                                 Padding="8,6" TextAlignment="Center" VerticalContentAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <Grid Margin="0,0,0,14">
+                        <TextBlock Text="Pause / Resume Recording" FontSize="14" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                        <TextBox HorizontalAlignment="Right" Width="160" Height="36" Text="{Binding HotkeyPauseResume}"
+                                 Background="{StaticResource SecondaryCardBrush}" Foreground="White" BorderBrush="{StaticResource BorderColorBrush}"
+                                 Padding="8,6" TextAlignment="Center" VerticalContentAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <Grid>
+                        <TextBlock Text="Cancel Recording (Discard)" FontSize="14" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                        <TextBox HorizontalAlignment="Right" Width="160" Height="36" Text="{Binding HotkeyCancel}"
+                                 Background="{StaticResource SecondaryCardBrush}" Foreground="White" BorderBrush="{StaticResource BorderColorBrush}"
+                                 Padding="8,6" TextAlignment="Center" VerticalContentAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- SECTION: Storage Folder & General -->
+            <TextBlock Text="STORAGE &amp; GENERAL" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10" />
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Recordings Save Folder" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="{Binding OutputDirectory}" FontSize="12" Foreground="#60A5FA" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Change Folder..." Command="{Binding BrowseOutputDirectoryCommand}"
+                                Padding="16,8" Height="36" Background="{StaticResource SecondaryCardBrush}" Foreground="White" BorderThickness="1" BorderBrush="{StaticResource BorderColorBrush}" Cursor="Hand" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,14" />
+
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Minimize to System Tray When Closed" FontSize="14" FontWeight="SemiBold" Foreground="White" />
+                            <TextBlock Text="Keeps the recorder running in background for global hotkeys" FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                        <CheckBox HorizontalAlignment="Right" IsChecked="{Binding MinimizeToTray}" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
