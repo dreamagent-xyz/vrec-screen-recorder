@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vikrant-project/vrec-screen-recorder/releases"><img src="https://img.shields.io/github/v/release/vikrant-project/vrec-screen-recorder?style=for-the-badge&color=FF3B3B&label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/dreamagent-xyz/vrec-screen-recorder/releases"><img src="https://img.shields.io/github/v/release/dreamagent-xyz/vrec-screen-recorder?style=for-the-badge&color=FF3B3B&label=Release" alt="Latest Release" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows" alt="Platform Windows" />
   <img src="https://img.shields.io/badge/.NET-8.0%20LTS-512BD4?style=for-the-badge&logo=dotnet" alt=".NET 8" />
   <img src="https://img.shields.io/badge/Language-C%23%2012-239120?style=for-the-badge&logo=csharp" alt="C#" />
@@ -38,8 +38,8 @@
 
 | Format | Description | Download Link |
 | :--- | :--- | :--- |
-| **Setup Installer (.exe)** | Standard Windows installer with desktop shortcuts, Start Menu integration, and clean uninstaller. | [Download Installer (v1.0.0)](https://github.com/vikrant-project/vrec-screen-recorder/releases/latest/download/VRecStudioPRO_Setup.exe) |
-| **Portable Edition (.zip)** | Standalone zero-install archive. Extract anywhere and launch immediately. | [Download Portable Zip (v1.0.0)](https://github.com/vikrant-project/vrec-screen-recorder/releases/latest/download/VRecStudioPRO_v1.0.0_Portable.zip) |
+| **Setup Installer (.exe)** | Standard Windows installer with desktop shortcuts, Start Menu integration, and clean uninstaller. | [Download Installer (v1.0.0)](https://github.com/dreamagent-xyz/vrec-screen-recorder/releases/latest/download/VRecStudioPRO_Setup.exe) |
+| **Portable Edition (.zip)** | Standalone zero-install archive. Extract anywhere and launch immediately. | [Download Portable Zip (v1.0.0)](https://github.com/dreamagent-xyz/vrec-screen-recorder/releases/latest/download/VRecStudioPRO_v1.0.0_Portable.zip) |
 
 ---
 
@@ -138,7 +138,7 @@ VRec Studio PRO registers global system hooks so you can control recordings whil
 ### Build Steps
 ```bash
 # 1. Clone the repository
-git clone https://github.com/vikrant-project/vrec-screen-recorder.git
+git clone https://github.com/dreamagent-xyz/vrec-screen-recorder.git
 cd vrec-screen-recorder
 
 # 2. Restore NuGet dependencies
@@ -176,8 +176,8 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 ## Author & Architecture
 
 **Vikrant Rana**  
-GitHub: [@vikrant-project](https://github.com/vikrant-project)  
-Portfolio & Projects: [vikrant-project Repositories](https://github.com/vikrant-project)
+GitHub: [@dreamagent-xyz](https://github.com/dreamagent-xyz)  
+Portfolio & Projects: [dreamagent-xyz Repositories](https://github.com/dreamagent-xyz)
 
 ---
 <p align="center">Made by <strong>Vikrant Rana</strong> | Native Windows Edition</p>
